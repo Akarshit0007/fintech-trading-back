@@ -1,25 +1,34 @@
 package Backend.FinTech.controller.profile;
 
 import Backend.FinTech.dto.request.profile.PhoneNumberUpdateRequest;
-import Backend.FinTech.service.implementation.profile.ProfileServiceImp;
+import Backend.FinTech.dto.response.profile.ProfileResponse;
+import Backend.FinTech.service.Interface.profile.ProfileService;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@RestController()
-@RequestMapping("/api")
+import java.security.Principal;
+
+@RestController
+@RequestMapping("/api/profile")
 public class ProfileController {
-    private final ProfileServiceImp profileServiceImp;
 
-    public ProfileController(ProfileServiceImp profileServiceImp) {
-        this.profileServiceImp = profileServiceImp;
+    private final ProfileService profileService;
+
+    public ProfileController(ProfileService profileService) {
+        this.profileService = profileService;
     }
 
-    @PostMapping("/updatePhoneNumber")
-    public Boolean updatePhoneNumber(@Valid @RequestBody PhoneNumberUpdateRequest phoneNumberUpdateRequest){
-        return profileServiceImp.updatePhoneNumber(phoneNumberUpdateRequest);
+    @GetMapping
+    public ResponseEntity<ProfileResponse> showProfile(Principal principal) {
+        ProfileResponse profile = profileService.getProfileByUsername(principal.getName());
+        return ResponseEntity.ok(profile);
     }
 
+    @PatchMapping("/phone-number")
+    public ResponseEntity<Boolean> updatePhoneNumber(
+            @Valid @RequestBody PhoneNumberUpdateRequest request) {
+        boolean updated = profileService.updatePhoneNumber(request);
+        return ResponseEntity.ok(updated);
+    }
 }
