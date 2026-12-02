@@ -43,6 +43,9 @@ public class SecurityConfig {
                 .requestMatchers("/auth/**").permitAll()
                 .requestMatchers("/ws-endpoint/**").permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/api/profile", "/api/profile/**").permitAll()
+                .requestMatchers("/error").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/profile", "/api/profile/**").authenticated()
+                .requestMatchers(HttpMethod.PATCH, "/api/profile", "/api/profile/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
                 .addFilterBefore(jwtFilter,

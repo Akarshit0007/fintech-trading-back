@@ -11,4 +11,7 @@ public class ProfileResponse {
     private String email;
     private String phoneNumber;
     private String memberSince;
+    private String userName;
+    private String city;
+    private String state;
 }
